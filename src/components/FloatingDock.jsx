@@ -23,8 +23,8 @@ function DockIcon({ mouseX, title, href, icon: Icon }) {
   });
 
   // Scale basata sulla distanza (bell curve)
-  const widthTransform = useTransform(distance, [-150, 0, 150], [45, 90, 45]);
-  const heightTransform = useTransform(distance, [-150, 0, 150], [45, 90, 45]);
+  const widthTransform = useTransform(distance, [-150, 0, 150], [38, 72, 38]);
+  const heightTransform = useTransform(distance, [-150, 0, 150], [38, 72, 38]);
 
   // Molle fisiche per fluidità
   const width = useSpring(widthTransform, { mass: 0.1, stiffness: 150, damping: 12 });
@@ -39,9 +39,10 @@ function DockIcon({ mouseX, title, href, icon: Icon }) {
         style={{ width, height }}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        className="aspect-square rounded-full bg-white/[0.08] flex items-center justify-center relative shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]"
+        className="aspect-square rounded-full flex items-center justify-center relative overflow-hidden border border-white/[0.14] bg-gradient-to-br from-white/[0.16] via-white/[0.07] to-white/[0.025] backdrop-blur-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),inset_0_-1px_1px_rgba(255,255,255,0.06),0_8px_20px_rgba(0,0,0,0.28)] ring-1 ring-white/[0.04]"
       >
-        <Icon size={20} className="text-white/80" />
+        <div className="absolute inset-[1px] rounded-full bg-[radial-gradient(circle_at_32%_18%,rgba(255,255,255,0.22),transparent_32%),linear-gradient(135deg,rgba(255,255,255,0.08),transparent_55%)] pointer-events-none" />
+        <Icon size={18} className="relative z-10 text-white/85 drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]" />
       </motion.div>
 
       {/* Tooltip */}
@@ -73,7 +74,7 @@ export default function FloatingDock() {
         <div
           onMouseMove={(e) => mouseX.set(e.pageX)}
           onMouseLeave={() => mouseX.set(Infinity)}
-          className="flex items-end gap-2 md:gap-3 h-[70px] md:h-[90px] px-3 md:px-4 pb-2 md:pb-3 rounded-[32px] bg-gradient-to-b from-white/[0.05] to-black/80 backdrop-blur-[40px] border border-white/[0.08] shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_20px_40px_rgba(0,0,0,0.8)] ring-1 ring-white/[0.05]"
+          className="flex items-end gap-1.5 md:gap-2 h-[62px] md:h-[74px] px-2.5 md:px-3 pb-1.5 md:pb-2 rounded-[26px] md:rounded-[28px] bg-gradient-to-b from-white/[0.05] to-black/80 backdrop-blur-[40px] border border-white/[0.08] shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_20px_40px_rgba(0,0,0,0.8)] ring-1 ring-white/[0.05]"
         >
           {links.map((link) => (
             <DockIcon key={link.title} mouseX={mouseX} {...link} />
