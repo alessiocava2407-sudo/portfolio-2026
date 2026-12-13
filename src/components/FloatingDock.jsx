@@ -74,7 +74,7 @@ export default function FloatingDock() {
         <div
           onMouseMove={(e) => mouseX.set(e.pageX)}
           onMouseLeave={() => mouseX.set(Infinity)}
-          className="flex items-end gap-1.5 md:gap-2 h-[62px] md:h-[74px] px-2.5 md:px-3 pb-1.5 md:pb-2 rounded-[26px] md:rounded-[28px] bg-gradient-to-b from-white/[0.05] to-black/80 backdrop-blur-[40px] border border-white/[0.08] shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_20px_40px_rgba(0,0,0,0.8)] ring-1 ring-white/[0.05]"
+          className="flex items-center gap-1.5 md:gap-2 h-[62px] md:h-[74px] px-2.5 md:px-3 rounded-[26px] md:rounded-[28px] bg-gradient-to-b from-white/[0.05] to-black/80 backdrop-blur-[40px] border border-white/[0.08] shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_20px_40px_rgba(0,0,0,0.8)] ring-1 ring-white/[0.05]"
         >
           {links.map((link) => (
             <DockIcon key={link.title} mouseX={mouseX} {...link} />
