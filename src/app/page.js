@@ -106,6 +106,7 @@ const projectsData = [
     description: "Sviluppo di una piattaforma complessa per la logistica e il commercio florovivaistico. Catalogo dinamico, gestione ordini, dashboard admin.",
     tags: ["PHP", "SQL", "E-COMMERCE", "B2B/B2C"],
     category: "WEB DEV",
+    status: "Development",
     accent: mono,
     gradient: "radial-gradient(ellipse at 30% 70%, rgba(255,255,255,0.09) 0%, transparent 50%)",
   },
@@ -115,6 +116,7 @@ const projectsData = [
     description: "Portale web per la gestione associativa del Club Alpino Italiano. Area soci, calendario escursioni, comunicazione centralizzata.",
     tags: ["WORDPRESS", "PHP", "CMS"],
     category: "ISTITUZIONALE",
+    status: "Attivo",
     accent: mono,
     gradient: "radial-gradient(ellipse at 50% 80%, rgba(255,255,255,0.09) 0%, transparent 50%)",
     link: "https://www.caiacireale.it/",
@@ -125,6 +127,7 @@ const projectsData = [
     description: "In Python con MediaPipe. Traduce i movimenti della mano tramite webcam in input MIDI in tempo reale. Il ponte fra codice e musica.",
     tags: ["PYTHON", "MEDIAPIPE", "MIDI", "CV"],
     category: "AUDIO & CODE",
+    status: "Attivo",
     accent: mono,
     gradient: "radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.072) 0%, transparent 45%)",
     link: "https://github.com/alessiocava2407-sudo/Gesture-MIDI-Controller",
@@ -135,6 +138,7 @@ const projectsData = [
     description: "Web app sviluppata in PHP e SQL (MariaDB) per risolvere problemi di logistica, trasporti e spese per eventi.",
     tags: ["PHP", "MARIADB", "REALTIME"],
     category: "WEB APP",
+    status: "Privato",
     accent: mono,
     gradient: "radial-gradient(ellipse at 70% 60%, rgba(255,255,255,0.09) 0%, transparent 50%)",
   },
@@ -144,6 +148,7 @@ const projectsData = [
     description: "Suite web in HTML/JS che include utility come calcolatori BPM e Timecalc per produttori musicali.",
     tags: ["HTML", "JAVASCRIPT", "WEB AUDIO"],
     category: "UTILITY",
+    status: "Attivo",
     accent: mono,
     gradient: "radial-gradient(ellipse at 40% 40%, rgba(255,255,255,0.09) 0%, transparent 50%)",
     link: "https://producer-tools-ale.netlify.app/",
@@ -154,6 +159,7 @@ const projectsData = [
     description: "Sistema gestionale logistico per la band, con database centralizzato, cache e sistema di privilegi e ruoli utente.",
     tags: ["NEXT.JS", "AUTH", "DATABASE"],
     category: "GESTIONALE",
+    status: "Privato",
     accent: mono,
     gradient: "radial-gradient(ellipse at 60% 70%, rgba(255,255,255,0.09) 0%, transparent 50%)",
   },
@@ -163,6 +169,7 @@ const projectsData = [
     description: "Sviluppo del portale web per digitalizzare la presenza e mostrare l'artigianato della storica bottega.",
     tags: ["FRONT-END", "UI/UX", "VETRINA"],
     category: "ARTIGIANATO",
+    status: "Attivo",
     accent: mono,
     gradient: "radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.072) 0%, transparent 50%)",
     link: "https://tappezzeria-madaudo.free.nf/",
@@ -173,6 +180,7 @@ const projectsData = [
     description: "Piattaforma vetrina e gestione prenotazioni per il B&B di famiglia. Focus su esperienza utente e conversione.",
     tags: ["FRONT-END", "UX", "BOOKING"],
     category: "HOSPITALITY",
+    status: "Attivo",
     accent: mono,
     gradient: "radial-gradient(ellipse at 50% 30%, rgba(255,255,255,0.09) 0%, transparent 50%)",
     link: "https://dimora-akis.free.nf/",
@@ -183,6 +191,7 @@ const projectsData = [
     description: "Dashboard gestionale per studi musicali. Organizza brani, demo, BPM, key e file di progetto in cloud.",
     tags: ["NEXT.JS", "SUPABASE", "TAILWIND"],
     category: "GESTIONALE",
+    status: "Privato · Attivo",
     accent: mono,
     gradient: "radial-gradient(ellipse at 70% 30%, rgba(255,255,255,0.09) 0%, transparent 50%)",
   },
@@ -192,6 +201,7 @@ const projectsData = [
     description: "Sito istituzionale e vetrina per la villa vacanze EtnaRo. Tema WordPress custom per gestione gallerie e info.",
     tags: ["WORDPRESS", "PHP", "CMS"],
     category: "HOSPITALITY",
+    status: "Attivo",
     accent: mono,
     gradient: "radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.08) 0%, transparent 45%)",
     link: "https://www.etnaro.it/",
@@ -202,6 +212,7 @@ const projectsData = [
     description: "Videogioco arcade in stile retrò ambientato ad Aci Castello. Sviluppato con Godot Engine 4.",
     tags: ["GODOT", "GDSCRIPT", "GAME DEV"],
     category: "GAME DEV",
+    status: "Beta",
     accent: mono,
     gradient: "radial-gradient(ellipse at 40% 60%, rgba(255,255,255,0.08) 0%, transparent 45%)",
   },
@@ -211,11 +222,15 @@ const projectsData = [
     description: "Sito per l'etichetta indipendente e lo studio di registrazione Lakea Records. Registrazione, mix, master e sviluppo artistico a Catania.",
     tags: ["NEXT.JS", "MUSIC", "STUDIO", "BRANDING"],
     category: "MUSIC & BRAND",
+    status: "Attivo",
     accent: mono,
     gradient: "radial-gradient(ellipse at 50% 40%, rgba(255,255,255,0.08) 0%, transparent 45%)",
     link: "https://lakea-records.vercel.app/",
   },
 ];
+
+const projectCount = projectsData.length;
+const projectCountLabel = String(projectCount).padStart(2, "0");
 
 /* ═══════════════════════════════════════════════════════ */
 const SKILLS_WEB = [
@@ -961,11 +976,16 @@ function ProjectCard({ project, index }) {
       </div>
       <div className={`${isMobile ? "w-full" : "w-1/2"} flex flex-col justify-center p-6 md:p-10 lg:p-14 surface`} style={{background: 'var(--card-surface)'}}>
         <span className="block text-[9px] md:text-[10px] font-sans uppercase tracking-[0.3em] mb-2 tabular-nums text-white/54">
-          {project.id} / 12
+          {project.id} / {projectCountLabel}
         </span>
-        <span className="block text-[9px] md:text-[10px] font-sans uppercase tracking-[0.25em] text-white/36 mb-5">
-          {project.category}
-        </span>
+        <div className="flex flex-wrap items-center gap-2 mb-5">
+          <span className="text-[9px] md:text-[10px] font-sans uppercase tracking-[0.25em] text-white/36">
+            {project.category}
+          </span>
+          <span className="px-2 py-1 rounded-full border border-white/[0.08] text-[8px] md:text-[9px] font-sans uppercase tracking-[0.16em] text-white/54">
+            {project.status}
+          </span>
+        </div>
         <div className="flex items-center justify-between gap-4 mb-5">
           <h3 className="font-serif text-[20px] sm:text-[24px] md:text-[28px] lg:text-[34px] leading-[1.1] tracking-[-0.015em] text-white/100">
             {project.title}<span className="text-white/36">.</span>
@@ -1302,10 +1322,10 @@ export default function Page() {
                 viewport={revealLabel.viewport}
               >02 — Lavori selezionati</motion.span>
                   <motion.h2 className="font-serif text-[2rem] sm:text-[2.5rem] md:text-[clamp(2rem,5vw,4rem)] leading-[1.05] tracking-[-0.025em]" {...revealDeep}>
-                    Undici progetti, <span className="italic text-white/100">due discipline</span>.
+                    {projectCountLabel} progetti, <span className="italic text-white/100">due discipline</span>.
                   </motion.h2>
                 </div>
-                <span className="hidden md:block text-[10px] font-sans uppercase tracking-[0.28em] text-white/36 tabular-nums">01 — 11</span>
+                <span className="hidden md:block text-[10px] font-sans uppercase tracking-[0.28em] text-white/36 tabular-nums">01 — {projectCountLabel}</span>
               </div>
             </div>
             <div className={`${isMobile ? "flex flex-col gap-8 px-4 sm:px-6 md:px-12 py-12" : "flex-1 flex items-center overflow-hidden"}`}>

@@ -11,10 +11,15 @@
 :root { --nav-height: 64px; --card-surface: rgba(255,255,255,0.018); }
 
 *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html { 
-  scroll-behavior: smooth; 
+html {
   max-width: 100vw;
   overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
