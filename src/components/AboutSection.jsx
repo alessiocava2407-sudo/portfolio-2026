@@ -66,7 +66,7 @@ export default function AboutSection() {
             <span className="text-neutral-200">
               produzione musicale e il sound design
             </span>
-            . Suono più strumenti, produco in FL Studio e Ableton, e modifico
+            . Suono più strumenti, produco con Ableton e modifico
             hardware per ottenere suoni che le macchine non prevedevano. Per me
             ingegneria e musica sono lo stesso linguaggio creativo.
           </p>

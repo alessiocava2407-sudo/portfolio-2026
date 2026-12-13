@@ -22,8 +22,7 @@ const skillCategories = [
     dotClass: "bg-violet-400",
     skills: [
       { name: "Polistrumentista", detail: "Multi-strumento" },
-      { name: "FL Studio", detail: "Produzione avanzata" },
-      { name: "Ableton Live", detail: "Live performance" },
+      { name: "Ableton Live", detail: "Produzione avanzata" },
       { name: "Sound Design", detail: "Sintesi, campionamento" },
       { name: "Mixing", detail: "Bilanciamento, EQ" },
       { name: "Hardware Modding", detail: "Circuiti, saldatura" },

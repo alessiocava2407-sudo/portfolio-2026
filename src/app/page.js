@@ -194,6 +194,7 @@ const projectsData = [
     category: "HOSPITALITY",
     accent: mono,
     gradient: "radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.08) 0%, transparent 45%)",
+    link: "https://www.etnaro.it/",
   },
   {
     id: "11",
@@ -203,6 +204,16 @@ const projectsData = [
     category: "GAME DEV",
     accent: mono,
     gradient: "radial-gradient(ellipse at 40% 60%, rgba(255,255,255,0.08) 0%, transparent 45%)",
+  },
+  {
+    id: "12",
+    title: "Lakea Records",
+    description: "Sito per l'etichetta indipendente e lo studio di registrazione Lakea Records. Registrazione, mix, master e sviluppo artistico a Catania.",
+    tags: ["NEXT.JS", "MUSIC", "STUDIO", "BRANDING"],
+    category: "MUSIC & BRAND",
+    accent: mono,
+    gradient: "radial-gradient(ellipse at 50% 40%, rgba(255,255,255,0.08) 0%, transparent 45%)",
+    link: "https://lakea-records.vercel.app/",
   },
 ];
 
@@ -216,7 +227,7 @@ const SKILLS_WEB = [
 
 const SKILLS_AUDIO = [
   ["Polistrumentista", "Chitarra · Basso · Synth"],
-  ["FL Studio", "Mixing · Mastering"],
+  ["Mixing & Mastering", "Stereo · Dinamica · EQ"],
   ["Sound Design", "Sintesi · Sampling · Foley"],
   ["Modding Artigianale", "Circuiti · Saldatura · MIDI"],
 ];
@@ -810,6 +821,47 @@ function renderProjectVisual(id, accent) {
         </div>
       );
 
+    /* ── 12 — Lakea Records ── */
+    case "12":
+      return (
+        <div className="h-full w-full flex flex-col p-5 gap-3">
+          <div className={`${glassSm} px-4 py-2.5 flex items-center justify-between`}>
+            <div>
+              <span className="text-[12px] font-serif italic text-white/100">Lakea Records</span>
+              <span className="text-[7px] font-sans text-white/36 block">Label & Studio</span>
+            </div>
+            <span className="text-[7px] font-sans uppercase tracking-[0.16em] text-white/54">Catania</span>
+          </div>
+          <div className={`${glassSm} flex-1 p-4 flex gap-4 items-end`}>
+            <div className="w-[38%] flex flex-col gap-2 justify-end">
+              <span className="text-[8px] font-sans uppercase tracking-wider text-white/45">Catalogo</span>
+              {["Voce & Acustica", "Alt-Pop & Indie", "Elettronica & Urban"].map((name, i) => (
+                <div key={name} className="flex items-center gap-2 py-1.5 border-b border-white/[0.04]">
+                  <span className="text-[7px] font-sans tabular-nums text-white/36">0{i + 1}</span>
+                  <span className="text-[8px] font-sans text-white/72">{name}</span>
+                </div>
+              ))}
+            </div>
+            <div className="flex-1 flex items-end justify-center gap-2 h-full">
+              {[38, 62, 48, 82, 55, 72, 44, 66, 34].map((height, i) => (
+                <motion.div
+                  key={i}
+                  className="w-2 rounded-full bg-white/[0.18]"
+                  initial={{ height: 0 }}
+                  whileInView={{ height: `${height}%` }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.8, ease: easeApple, delay: i * 0.05 }}
+                />
+              ))}
+            </div>
+          </div>
+          <div className={`${glassSm} px-4 py-2 flex items-center justify-between`}>
+            <span className="text-[8px] font-sans text-white/54">Registrazione · Mix · Master · Release</span>
+            <span className="text-[7px] font-sans uppercase tracking-wider text-white/36">LKR / 2026</span>
+          </div>
+        </div>
+      );
+
     default:
       return (
         <div className="h-full w-full flex items-center justify-center">
@@ -909,7 +961,7 @@ function ProjectCard({ project, index }) {
       </div>
       <div className={`${isMobile ? "w-full" : "w-1/2"} flex flex-col justify-center p-6 md:p-10 lg:p-14 surface`} style={{background: 'var(--card-surface)'}}>
         <span className="block text-[9px] md:text-[10px] font-sans uppercase tracking-[0.3em] mb-2 tabular-nums text-white/54">
-          {project.id} / 08
+          {project.id} / 12
         </span>
         <span className="block text-[9px] md:text-[10px] font-sans uppercase tracking-[0.25em] text-white/36 mb-5">
           {project.category}

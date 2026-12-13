@@ -46,7 +46,6 @@ export default function About() {
               Parallelamente, la{" "}
               <span className="text-white">produzione musicale</span> è il mio
               secondo linguaggio. Polistrumentista e producer, lavoro con{" "}
-              <span className="text-white">FL Studio</span> e{" "}
               <span className="text-white">Ableton</span>, progettando suoni e
               sperimentando con l&apos;hardware. Due mondi apparentemente
               distanti che condividono la stessa logica:{" "}
